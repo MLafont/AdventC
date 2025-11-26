@@ -1,0 +1,215 @@
+:root {
+    --bg-color: #0f2027; /* Bleu nuit très sombre */
+    --gradient: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    --gold: #d4af37;
+    --snow: #ffffff;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--gradient);
+    font-family: 'Raleway', sans-serif;
+    color: white;
+    height: 100vh;
+    overflow: hidden; /* Pour éviter le scroll global */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Flocons de neige */
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(105vh); }
+}
+
+/* Login */
+#login-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.login-box {
+    background: var(--glass);
+    padding: 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+button {
+    background: var(--gold);
+    border: none;
+    padding: 10px 20px;
+    color: #0f2027;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* Calendrier */
+.hidden { display: none !important; }
+
+#calendar-container {
+    width: 100%;
+    max-width: 430px; /* Largeur iPhone Pro Max approx */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto; /* Scroll si besoin */
+}
+
+header h2 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3rem;
+    text-align: center;
+    margin: 10px 0 20px 0;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.day-box {
+    aspect-ratio: 1/1;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Image de fond des cases */
+.day-box img.bg-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    z-index: 0;
+    transition: opacity 0.3s;
+}
+
+.day-box span {
+    z-index: 1;
+    font-weight: bold;
+    text-shadow: 0 2px 4px black;
+}
+
+/* États des cases */
+.day-box.locked {
+    filter: grayscale(100%);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.day-box.opened {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
+}
+.day-box.opened img.bg-img {
+    opacity: 1; /* L'image devient claire une fois ouverte */
+}
+
+/* Modale Pop-up */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background: #1a2a33;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    text-align: center;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    animation: zoomIn 0.3s;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Contenu multimédia */
+iframe, img.content-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.spotify-embed {
+    height: 152px; /* Taille standard spotify compact */
+}
+.youtube-embed {
+    aspect-ratio: 16/9;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoomIn { from { transform: scale(0.8); } to { transform: scale(1); } }

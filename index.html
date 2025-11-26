@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mon Calendrier de l'Avent</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts pour un joli style -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Conteneur des Flocons (géré par JS) -->
+    <div id="snow-container"></div>
+
+    <!-- ECRAN DE LOGIN -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>Bienvenue</h1>
+            <p>Un petit secret t'attend...</p>
+            <input type="password" id="password-input" placeholder="Mot de passe">
+            <button onclick="checkLogin()">Entrer</button>
+            <p id="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- CALENDRIER (Caché par défaut) -->
+    <div id="calendar-container" class="hidden">
+        <header>
+            <h2>Décembre</h2>
+        </header>
+        <div class="grid" id="grid">
+            <!-- Les cases seront générées ici par JS -->
+        </div>
+    </div>
+
+    <!-- POP-UP / MODALE -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Le contenu changera dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
